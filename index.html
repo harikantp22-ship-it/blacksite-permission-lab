@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05090d">
+<title>BLACKSITE // Permission Lab</title>
+<style>
+:root{--bg:#05090d;--panel:#0a141b;--line:#173440;--green:#68ffc2;--cyan:#61d9ff;--muted:#8aa4ae;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12303a 0%,#071016 45%,#030609 100%);color:#e6f4f5;font:15px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#6dffce 4px);background-size:100% 5px;mix-blend-mode:screen}
+.wrap{max-width:1040px;margin:auto;padding:22px 16px 60px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0 18px}.brand{letter-spacing:.18em;color:var(--green);font-weight:800}.status{font-size:11px;color:var(--green);border:1px solid #24634f;padding:5px 9px;border-radius:3px}
+.hero{padding:62px 0 38px;text-align:center}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.28em}.hero h1{font-size:clamp(34px,8vw,68px);line-height:1.05;margin:14px 0;color:#f0ffff;text-shadow:0 0 18px #4dffd255;letter-spacing:.06em}.hero h1 span{color:var(--green)}.hero p{max-width:650px;margin:15px auto;color:var(--muted)}
+.cursor{display:inline-block;width:9px;height:1em;background:var(--green);vertical-align:middle;animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.hero,.panel,.poster{animation:rise .7s ease both}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.panel{background:linear-gradient(145deg,#0d1b22ed,#071016f2);border:1px solid var(--line);padding:18px;border-radius:8px;box-shadow:0 8px 30px #0005}.panel h2{font-size:14px;color:var(--green);letter-spacing:.1em;margin:0 0 8px}.panel p{color:var(--muted);font-size:12px;min-height:38px}.btn{border:1px solid #28745b;background:#0c2a25;color:var(--green);padding:10px 12px;border-radius:4px;font:inherit;font-size:12px;cursor:pointer;width:100%;transition:.2s}.btn:hover{background:#124235;box-shadow:0 0 18px #57ffc233}.btn.secondary{border-color:#31515d;background:#10202a;color:var(--cyan)}.btn:disabled{opacity:.45;cursor:not-allowed}.result{margin-top:11px;padding:9px;background:#03090d;border-left:2px solid var(--cyan);color:#b8d3d9;font-size:11px;min-height:37px;overflow-wrap:anywhere}.small{font-size:11px;color:var(--muted)}.section-title{margin:42px 0 15px;color:var(--cyan);letter-spacing:.16em;font-size:13px}.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}.poster{min-height:230px;position:relative;overflow:hidden;border:1px solid #29434b;border-radius:6px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#173c4c,#09121b 58%,#261a32)}.poster:nth-child(2){background:radial-gradient(circle at 50% 35%,#d18a48 0,#6b3828 18%,#1b1724 55%,#070b12 100%)}.poster:nth-child(3){background:linear-gradient(145deg,#243d36,#111a20 48%,#422c28)}.poster:nth-child(4){background:radial-gradient(circle at 65% 30%,#9c343d,#2b1625 35%,#080d15 75%)}.poster:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff25;border-radius:50%;right:-55px;top:35px;box-shadow:0 0 0 18px #ffffff09,0 0 0 38px #ffffff07}.poster small,.poster strong,.poster button{position:relative;z-index:1}.poster small{letter-spacing:.16em;color:#c6e6e6}.poster strong{font-size:23px;line-height:1.05;text-shadow:0 2px 12px #000}.poster .btn{margin-top:18px;border-color:#ffffff55;background:#09151caa;color:#eafafa}.notice{margin-top:22px;padding:14px;border:1px solid #725a2a;background:#1a170d;color:#e5d7a6;font-size:11px;border-radius:6px}.footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:#78919a;font-size:11px;text-align:center}
+video{width:100%;margin-top:10px;border-radius:5px;background:#000;display:none}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">▣ BLACKSITE<span style="color:#8aa4ae"> / LAB-01</span></div><div class="status">● DEMO MODE</div></header>
+<section class="hero">
+<div class="eyebrow">SECURE INTERFACE // EDUCATIONAL DEMONSTRATION</div>
+<h1>ACCESS <span>PROTOCOL</span></h1>
+<div style="color:var(--green);font-size:12px">INITIALIZING INTERFACE <span class="cursor"></span></div>
+<p>A cinematic, hacker-inspired permission lab. Test browser permissions one at a time. Nothing you select or share is uploaded or sent to another device.</p>
+</section>
+
+<div class="grid">
+<section class="panel"><h2>[01] PHOTO / FILE PICKER</h2><p>Choose specific images or files yourself. The page can preview only the files you select.</p>
+<input id="files" type="file" accept="image/*" multiple hidden>
+<button class="btn" id="pick">SELECT PHOTOS / FILES</button><div class="result" id="fileResult">Waiting for your selection…</div><div id="previews" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></section>
+
+<section class="panel"><h2>[02] CAMERA</h2><p>Ask the browser for camera access after you press the button. The live preview stays on this page.</p>
+<button class="btn" id="camera">REQUEST CAMERA</button><video id="camVideo" autoplay playsinline muted></video><button class="btn secondary hidden" id="stopCam" style="margin-top:8px">STOP CAMERA</button><div class="result" id="camResult">Camera is off.</div></section>
+
+<section class="panel"><h2>[03] MICROPHONE</h2><p>Test microphone permission. This demo does not record, save, or transmit audio.</p>
+<button class="btn" id="mic">REQUEST MICROPHONE</button><button class="btn secondary hidden" id="stopMic" style="margin-top:8px">STOP MICROPHONE</button><div class="result" id="micResult">Microphone is off.</div></section>
+
+<section class="panel"><h2>[04] LOCATION</h2><p>If you allow it, your browser can provide an approximate device location. It is displayed only here.</p>
+<button class="btn" id="location">REQUEST LOCATION</button><div class="result" id="locResult">Location not requested.</div></section>
+
+<section class="panel"><h2>[05] NOTIFICATIONS</h2><p>Ask permission to show a test notification from this website. Browser support and HTTPS are required.</p>
+<button class="btn" id="notify">REQUEST NOTIFICATIONS</button><div class="result" id="notifyResult">Notifications not requested.</div></section>
+</div>
+
+<div class="notice"><strong>PRIVACY BOUNDARY:</strong> This is a local educational demo. It does not send photos, location, camera video, microphone audio, or notification data to the site owner. Websites also cannot read the contents of a person's phone notifications. Each permission is optional and must be triggered by the user's action.</div>
+
+<h2 class="section-title">// ORIGINAL SCI-FI POSTER CONCEPTS</h2>
+<div class="posters">
+<div class="poster"><small>BLACKSITE PICTURES / 01</small><strong>THE<br>LAST<br>ORBIT</strong><button class="btn" disabled>DOWNLOAD — DEMO ONLY</button></div>
+<div class="poster"><small>BLACKSITE PICTURES / 02</small><strong>EMPIRE<br>OF<br>DUST</strong><button class="btn" disabled>DOWNLOAD — DEMO ONLY</button></div>
+<div class="poster"><small>BLACKSITE PICTURES / 03</small><strong>IRON<br>FRONTIER</strong><button class="btn" disabled>DOWNLOAD — DEMO ONLY</button></div>
+<div class="poster"><small>BLACKSITE PICTURES / 04</small><strong>THE<br>FINAL<br>HOUR</strong><button class="btn" disabled>DOWNLOAD — DEMO ONLY</button></div>
+</div>
+<div class="footer">BLACKSITE // LAB-01 · FICTIONAL INTERFACE · NO DATA COLLECTION</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let cameraStream=null, micStream=null;
+$('pick').addEventListener('click',()=>$('files').click());
+$('files').addEventListener('change',()=>{
+  const files=[...$('files').files]; $('fileResult').textContent=files.length?`${files.length} file(s) selected. They remain on this device.`:'No files selected.';
+  $('previews').replaceChildren();
+  files.filter(f=>f.type.startsWith('image/')).forEach(f=>{const img=document.createElement('img');img.src=URL.createObjectURL(f);img.alt='Selected image preview';img.style='width:68px;height:68px;object-fit:cover;border:1px solid #31515d;border-radius:4px';$('previews').append(img)});
+});
+$('camera').addEventListener('click',async()=>{
+ try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera access needs a supported browser and HTTPS (or localhost).');
+ cameraStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});$('camVideo').srcObject=cameraStream;$('camVideo').style.display='block';$('stopCam').classList.remove('hidden');$('camResult').textContent='Camera is active. Preview is local to this page.'}
+ catch(e){$('camResult').textContent='Not available / permission denied: '+e.message}
+});
+$('stopCam').addEventListener('click',()=>{cameraStream?.getTracks().forEach(t=>t.stop());cameraStream=null;$('camVideo').srcObject=null;$('camVideo').style.display='none';$('stopCam').classList.add('hidden');$('camResult').textContent='Camera stopped.'});
+$('mic').addEventListener('click',async()=>{
+ try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Microphone access needs a supported browser and HTTPS (or localhost).');
+ micStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});$('stopMic').classList.remove('hidden');$('micResult').textContent='Microphone permission granted. No audio is recorded or transmitted.'}
+ catch(e){$('micResult').textContent='Not available / permission denied: '+e.message}
+});
+$('stopMic').addEventListener('click',()=>{micStream?.getTracks().forEach(t=>t.stop());micStream=null;$('stopMic').classList.add('hidden');$('micResult').textContent='Microphone stopped.'});
+$('location').addEventListener('click',()=>{
+ if(!navigator.geolocation){$('locResult').textContent='Geolocation is not supported.';return}
+ $('locResult').textContent='Waiting for browser permission…';
+ navigator.geolocation.getCurrentPosition(p=>{$('locResult').textContent=`Latitude: ${p.coords.latitude.toFixed(4)} · Longitude: ${p.coords.longitude.toFixed(4)}. Displayed locally only.`},e=>{$('locResult').textContent='Location unavailable / permission denied: '+e.message},{enableHighAccuracy:false,timeout:10000});
+});
+$('notify').addEventListener('click',async()=>{
+ if(!('Notification' in window)){$('notifyResult').textContent='Notifications are not supported in this browser.';return}
+ try{const permission=await Notification.requestPermission();$('notifyResult').textContent='Permission: '+permission;
+ if(permission==='granted')new Notification('BLACKSITE // TEST',{body:'This is a local demo notification. No data was sent.'})}
+ catch(e){$('notifyResult').textContent='Could not request notifications: '+e.message}
+});
+window.addEventListener('beforeunload',()=>{cameraStream?.getTracks().forEach(t=>t.stop());micStream?.getTracks().forEach(t=>t.stop())});
+</script>
+</body>
+</html>
